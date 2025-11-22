@@ -1,4 +1,6 @@
 import json
+import csv
+
 archivoProductos = "productos.json"
 
 # Inicializa el archivo JSON
@@ -195,5 +197,49 @@ def estadisticas():
     
 
 
+# guardar archivo csv / jason / txt
+def guardarCSV(productos, ruta, header=True):
+    
+    if not productos:
+        print("No hay productos para guardar en el archivo CSV / json.\n")
+        return
+    
+    try:
+        with open(ruta, "w", newline="", encoding="utf-8") as archivo:
+            writer = csv.writer(archivo, delimiter=",")
+            
+            if header:
+                writer.writerow(["ID", "Nombre", "Precio", "Cantidad"])
+            
+            for idProducto, info in productos.items():
+                writer.writerow([
+                    idProducto,
+                    info["Nombre"],
+                    info["Precio"],
+                    info["Cantidad"]
+                ])
+        
+        print(f"productos guardado exitosamente en: {ruta}\n")
+    
+    except PermissionError:
+        print(f"Error: No tienes permisos para escribir en la ruta: {ruta}\n")
+    
+    except OSError as error:
+        print(f"Error de escritura: {error}\n")
+    
+    except Exception as error:
+        print(f"Ocurrió un error inesperado: {error}\n")
 
 
+# Funcion aparte para guardar archivo CSV
+def guardarArchivosCSV():
+    productos = abrirArchivo()
+    
+    if not productos:
+        print("No hay productos para guardar en CSV.\n")
+    else:
+        ruta = "inventario.csv"
+        guardarCSV(productos, ruta)
+        
+        
+    
