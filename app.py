@@ -1,4 +1,4 @@
-from servicio import crearProducto, mostrarProductos, buscarProducto, actualizarProducto, eliminarProducto
+from servicio import crearProducto, mostrarProductos, buscarProducto, actualizarProducto, eliminarProducto, estadisticas
 
 def salir():
     while True:
@@ -42,8 +42,7 @@ def menu():
             case "5":
                 eliminarProducto()
             case "6":
-                # estadisticas()
-                print("en mantenimiento")
+                estadisticas()
             case "7":
                 # leer()
                 print("en mantenimiento")

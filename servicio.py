@@ -162,6 +162,38 @@ def eliminarProducto():
             return  
 
     print("Producto no encontrado.\n")
+    
+
+
+# Estadisticas
+def estadisticas():
+    productos = abrirArchivo()
+    
+    if not productos:
+        print("No hay productos para hacer estadísticas.\n")
+        return
+    
+    print("\n---- ESTADÍSTICAS DEL INVENTARIO ----\n")
+    
+    unidadesTotales = 0
+    valorTotalInventario = 0
+    
+    subtotal = lambda valor: float(valor["Precio"]) * int(valor["Cantidad"])
+    
+    for producto in productos.values():
+        unidadesTotales += int(producto["Cantidad"])
+        valorTotalInventario += subtotal(producto)
+    
+    productoMasCostoso = max(productos.values(), key=lambda valor: valor["Precio"])
+    
+    productoMayorStock = max(productos.values(), key=lambda  valor: valor["Cantidad"])
+    
+    print(f"Cantidad total de unidades en inventario: {unidadesTotales}")
+    print(f"Valor total del inventario: ${valorTotalInventario}")
+    print(f"Producto más costoso: '{productoMasCostoso['Nombre']}'\nPrecio unitario: ${productoMasCostoso['Precio']}")
+    print(f"Producto con mayor stock: '{productoMayorStock['Nombre']}'\nCantidad: {productoMayorStock['Cantidad']}")
+    
+
 
 
 

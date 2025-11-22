@@ -3,5 +3,15 @@
         "Nombre": "arroz",
         "Precio": "5400",
         "Cantidad": "15"
+    },
+    "2": {
+        "Nombre": "papa",
+        "Precio": "5000",
+        "Cantidad": "4"
+    },
+    "3": {
+        "Nombre": "yuca",
+        "Precio": "4500",
+        "Cantidad": "7"
     }
 }
