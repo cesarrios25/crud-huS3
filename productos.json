@@ -1,0 +1,12 @@
+{
+    "1": {
+        "Nombre": "arroz",
+        "Precio": "5400",
+        "Cantidad": "15"
+    },
+    "2": {
+        "Nombre": "televisor hd",
+        "Precio": "2300000",
+        "Cantidad": "5"
+    }
+}

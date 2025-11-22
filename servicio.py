@@ -1,0 +1,139 @@
+import json
+archivoProductos = "productos.json"
+
+# Inicializa el archivo JSON
+def abrirArchivo():
+    try:
+        with open(archivoProductos, "r") as abrir:
+            contenidoProductos = abrir.read().strip()
+            return json.loads(contenidoProductos) if contenidoProductos else {}
+    except FileNotFoundError:
+        return {}
+    
+# Guarda los cambios en el archivo JSON
+def guardar(productos):
+    with open(archivoProductos, "w") as abrir:
+        json.dump(productos, abrir, indent=4, ensure_ascii=False)
+
+# crear nuevos productos  
+def crearProducto():
+    while True:
+        productos = abrirArchivo()
+
+        nombre = input("Ingrese su producto: ")
+        precio = input("Ingrese su precio: ")
+        cantidad = input("Ingrese su cantidad: ")
+        
+        idProducto = int(len(productos) + 1)
+        productos[idProducto] = {
+            "Nombre": nombre,
+            "Precio": precio,
+            "Cantidad": cantidad
+        }
+    
+        guardar(productos)
+        print("Producto guardado exitosamente")
+        
+        opcion = input("Deseas agregar mas productos? si / no: ").lower()
+        if opcion == 'si':
+            print("continua")
+        else:
+            print("ok, saliendo al menu")
+            break
+
+        
+    
+# Mostrar productos 
+def mostrarProductos():
+    productos = abrirArchivo()
+    if not productos:
+        print("No hay productos aún.\n")
+        return
+    
+    for idProducto, info in productos.items():
+        print(f"ID: {idProducto}")
+        print(f"Nombre: {info['Nombre']}")
+        print(f"Precio: {info['Precio']}")
+        print(f"Cantidad: {info['Cantidad']}\n")
+        
+        
+# buscar producto          
+def buscarProducto():
+    while True:
+        productos = abrirArchivo()
+
+        if not productos:
+            print("No hay productos guardados.\n")
+            return None
+
+        productoBuscar = input("Ingrese el producto a buscar: ").strip().lower()
+
+        for idProducto, info in productos.items():
+            if info['Nombre'].lower() == productoBuscar:
+                print("\nProducto encontrado:")
+                print(f"ID: {idProducto}")
+                print(f"Nombre: {info['Nombre']}")
+                print(f"Precio: {info['Precio']}")
+                print(f"Cantidad: {info['Cantidad']}\n")
+                break  
+        else:
+            print("Producto no encontrado\n")
+
+        opcion = input("¿Desea buscar otro producto? si / no: ").strip().lower()
+        if opcion != "si":
+            print("saliste al menu\n")
+            break
+        
+
+# Actualizar producto
+def actualizarProducto():
+    while True:
+        productos = abrirArchivo()
+
+        if not productos:
+            print("No hay productos para actualizar.\n")
+            return
+
+        productoBuscar = input("Ingrese el nombre del producto a actualizar: ").strip().lower()
+
+        for idProducto, info in productos.items():
+            if info["Nombre"].lower() == productoBuscar:
+
+                print("\nProducto encontrado:")
+                print(f"ID: {idProducto}")
+                print(f"Nombre actual: {info['Nombre']}")
+                print(f"Precio actual: {info['Precio']}")
+                print(f"Cantidad actual: {info['Cantidad']}")
+
+                actualizarNombre = input("\nIngrese el nombre: ").strip()
+                actualizarPrecio = input("Ingrese el precio: ").strip()
+                actualizarCantidad = input("Ingrese la cantidad: ").strip()
+
+                if actualizarNombre:
+                    info["Nombre"] = actualizarNombre
+                if actualizarPrecio:
+                    info["Precio"] = actualizarPrecio
+                if actualizarCantidad:
+                    info["Cantidad"] = actualizarCantidad
+
+                productos[idProducto] = info
+                guardar(productos)
+
+                print("\nEl producto se actualizo correctamente.\n")
+                break
+        else:
+            print("\nProducto no encontrado.\n")
+
+        opcion = input("¿Desea hacer otro cambio? si / no: ").strip().lower()
+        if opcion == "si":
+            print()
+        else:
+            print("regresaste al menu\n")
+            break
+        
+        
+
+               
+                
+    
+
