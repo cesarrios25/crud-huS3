@@ -47,7 +47,7 @@ def crearProducto():
 def mostrarProductos():
     productos = abrirArchivo()
     if not productos:
-        print("No hay productos aún.\n")
+        print("No hay productos aún para mostrar.\n")
         return
     
     for idProducto, info in productos.items():
@@ -130,10 +130,38 @@ def actualizarProducto():
         else:
             print("regresaste al menu\n")
             break
+     
         
-        
+# Eliminar producto
+def eliminarProducto():
+    productos = abrirArchivo()
 
-               
-                
-    
+    if not productos:
+        print("No hay productos para eliminar.\n")
+        return
+
+    productoEliminar = input("Ingresa el nombre del producto a eliminar: ").strip().lower()
+
+    for idProducto, info in productos.items():
+        if info['Nombre'].lower() == productoEliminar:
+            print("\nProducto encontrado:")
+            print(f"ID: {idProducto}")
+            print(f"Nombre: {info['Nombre']}")
+            print(f"Precio: {info['Precio']}")
+            print(f"Cantidad: {info['Cantidad']}\n")
+
+            confirmar = input("¿Deseas eliminar este producto? si / no: ").strip().lower()
+            if confirmar != "si":
+                print("Cancelado.\n")
+                return
+
+            del productos[idProducto]
+            guardar(productos)
+
+            print("Producto eliminado correctamente.\n")
+            return  
+
+    print("Producto no encontrado.\n")
+
+
 
