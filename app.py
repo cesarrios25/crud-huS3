@@ -1,5 +1,5 @@
 # Importamos las funciones desde el archivo servicio
-from servicio import crearProducto,mostrarProductos,buscarProducto,actualizarProducto,eliminarProducto,estadisticas,guardarArchivosCSV
+from servicio import crearProducto,mostrarProductos,buscarProducto,actualizarProducto,eliminarProducto,estadisticas,guardarArchivosCSV, cargarCSV
 
 # definimos la funcion salir con verificacion para evitar un posible error al presionar la tecla salir
 def salir():
@@ -52,7 +52,7 @@ def menu():
             case "7":
                 guardarArchivosCSV()
             case "8":
-                #cargarCSV
+                cargarCSV()
                 print("en mantenimiento")
             case "9":
                 if salir():

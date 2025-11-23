@@ -1,17 +1,12 @@
 {
     "1": {
-        "Nombre": "arroz",
-        "Precio": "5400",
-        "Cantidad": "15"
-    },
-    "2": {
-        "Nombre": "papa",
-        "Precio": "5000",
+        "Nombre": "televisor hd lg",
+        "Precio": "3100000",
         "Cantidad": "4"
     },
-    "3": {
-        "Nombre": "yuca",
-        "Precio": "4500",
-        "Cantidad": "7"
+    "2": {
+        "Nombre": "mesa escritorio",
+        "Precio": "230000",
+        "Cantidad": "6"
     }
 }
